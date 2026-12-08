@@ -1,15 +1,19 @@
-# INTERFACING LED AND PWM, WITH LPC1768 ARM PROCESSOR.
+# INTERFACING LED AND PWM, WITH LPC1768 ARM PROCESSOR AND USING ARDUINO.
 
 # AIM:    
-   To write an embedded c program to interface LED and PWM with ARM processor          LPC1768
+   To write an embedded c program to interface LED and PWM with ARM processor          LPC1768 and Arduino.
           
 # COMPONENTS REQUIRED:
 ##  HARDWARE:
 ARM LPC1768
+
 LED
+
+ARDUINO BOARD
 ## SOFTWARE:
 KEIL MICRO VISION 4.0 IDE
 
+ARDUINO IDE
 # PROCEDURE:
 
 
@@ -54,20 +58,82 @@ Header:
 
 # PIN DIAGRAM :
 
+<img width="619" height="369" alt="image" src="https://github.com/user-attachments/assets/1edfbfc1-a3c4-4bbf-acdb-8f8a5115c04b" />
 
 # CIRCUIT DIAGRAM:
- 
+
+<img width="1071" height="542" alt="image" src="https://github.com/user-attachments/assets/755b6c68-0a13-442f-8f5d-cfbd42db7b9c" />
  
 # PROGRAM:
+```
+#include <lpc17xx.h>
+#include "pwm.h"
+#include "delay.h"
 
+#define CYCLE_TIME 255
+
+/* start the main program */
+int main() 
+{
+    int dutyCycle;
+    SystemInit();             /* Clock and PLL configuration */ 
+    PWM_Init(CYCLE_TIME);     /* Initialize the PWM module and the Cycle time(Ton+Toff) is set to 255(similar to arduino)*/
+    PWM_Start(PWM_2|PWM_3|PWM_4|PWM_5); /* Enable PWM output on PWM_1-PWM_4 (P2_0 - P2_3) */
+
+    while(1)
+    {
+
+        for(dutyCycle=0;dutyCycle<CYCLE_TIME;dutyCycle++) /* Increase the Brightness of the Leds */
+        {
+            PWM_SetDutyCycle(PWM_2,dutyCycle);  //P2_1
+            PWM_SetDutyCycle(PWM_3,dutyCycle);  //P2_2
+            PWM_SetDutyCycle(PWM_4,dutyCycle);  //P2_3
+            PWM_SetDutyCycle(PWM_5,dutyCycle);  //P2_4
+            DELAY_ms(1000);
+        }
+
+        for(dutyCycle=CYCLE_TIME;dutyCycle>0;dutyCycle--) /* Decrease the Brightness of the Leds */
+        {
+            PWM_SetDutyCycle(PWM_1,dutyCycle);  //P2_0
+            PWM_SetDutyCycle(PWM_2,dutyCycle);  //P2_1
+            PWM_SetDutyCycle(PWM_3,dutyCycle);  //P2_2
+            PWM_SetDutyCycle(PWM_4,dutyCycle);  //P2_3
+            DELAY_ms(1000
+			
+			
+			
+			);
+        }
+    }                              
+}
+```
+## ARDUINO PROGRAM:
+```
+void setup() {
+  pinMode(LED_BUILTIN, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  digitalWrite(LED_BUILTIN, HIGH);
+  Serial.println("LED ON");
+  delay(1000);
+
+  digitalWrite(LED_BUILTIN, LOW);
+  Serial.println("LED OFF");
+  delay(1000);
+}
+
+```
 
  
 # Output:
 
+<img width="647" height="472" alt="image" src="https://github.com/user-attachments/assets/4fb09954-d4b6-47bd-9f05-33de7ce20c5d" />
+
+## ARDUINO OUTPUT:
+<img width="873" height="131" alt="image" src="https://github.com/user-attachments/assets/3abf0731-6cb3-4cac-82ae-86ff69de4277" />
 
 
-
-
-
-
-
+# Result :
+Thus,an embedded C program is written in order to interface PWM with LPC1768 and in Arduino.
